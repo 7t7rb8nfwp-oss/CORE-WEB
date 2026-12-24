@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>CORE – Personal Assistant</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #090909;
+      color: #f5f0e5;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    :root {
+      --gold: #d6ad58;
+      --muted: #89847a;
+      --panel: #151515;
+      --line: #29251d;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: var(--gold);
+    }
+
+    .status {
+      color: #b6a477;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 25px 18px 120px;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 35px 10px 25px;
+    }
+
+    .orb {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 22px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 35px #d6ad5820;
+      color: var(--gold);
+      font-size: 35px;
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .clock {
+      color: var(--gold);
+      font-size: 13px;
+      margin-top: 20px;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 25px 0 12px;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .module {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 17px;
+      min-height: 85px;
+    }
+
+    .module strong {
+      display: block;
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .module span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #chat {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .message {
+      padding: 13px 15px;
+      border-radius: 13px;
+      max-width: 88%;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .bot {
+      background: #191714;
+      border: 1px solid var(--line);
+      align-self: flex-start;
+    }
+
+    .user {
+      background: #3a3020;
+      border: 1px solid #66502b;
+      align-self: flex-end;
+    }
+
+    .input-area {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 13px 15px calc(13px + env(safe-area-inset-bottom));
+      background: #101010;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 9px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      background: #1b1b1b;
+      color: white;
+      border: 1px solid #393329;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    button {
+      background: var(--gold);
+      color: #100e09;
+      border: none;
+      border-radius: 12px;
+      padding: 0 17px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    button:active { opacity: .7; }
+
+    .mic {
+      background: #292319;
+      color: var(--gold);
+      border: 1px solid #554326;
+      width: 48px;
+      padding: 0;
+      font-size: 19px;
+    }
+
+    footer {
+      text-align: center;
+      color: #625e55;
+      font-size: 10px;
+      margin-top: 30px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">CORE</div>
+    <div class="status">● SYSTEM ONLINE</div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div class="orb">C</div>
+      <h1>Üdvözöllek a CORE-ban.</h1>
+      <div class="subtitle">Személyi digitális asszisztens</div>
+      <div class="clock" id="clock">--:--:--</div>
+    </section>
+
+    <div class="section-title">RENDSZERMODULOK</div>
+
+    <section class="modules">
+      <div class="module">
+        <strong>CORE AI</strong>
+        <span>Intelligens asszisztens</span>
+      </div>
+      <div class="module">
+        <strong>CORE DAILY</strong>
+        <span>Naptár és feladatok</span>
+      </div>
+      <div class="module">
+        <strong>CORE SPORT</strong>
+        <span>Edzés és aktivitás</span>
+      </div>
+      <div class="module">
+        <strong>CORE STUDY</strong>
+        <span>Tanulás és fejlődés</span>
+      </div>
+      <div class="module">
+        <strong>CORE FINANCE</strong>
+        <span>Pénzügyi áttekintés</span>
+      </div>
+      <div class="module">
+        <strong>CORE HOME</strong>
+        <span>Otthoni rendszer</span>
+      </div>
+    </section>
+
+    <div class="section-title">CORE COMMUNICATION</div>
+
+    <section id="chat">
+      <div class="message bot">
+        CORE rendszer elindítva.
+
+        Jelenleg alapmódban működöm. Milyen feladatban segíthetek?
+      </div>
+    </section>
+
+    <footer>CORE SYSTEM · VERSION 0.1</footer>
+  </main>
+
+  <div class="input-area">
+    <button class="mic" id="mic" aria-label="Hangbevitel">⌕</button>
+    <input id="message" type="text"
+      placeholder="Írd be az utasításodat..."
+      autocomplete="off">
+    <button id="send">KÜLDÉS</button>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("message");
+
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleString("hu-HU", {
+          dateStyle: "long",
+          timeStyle: "medium"
+        });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = "message " + type;
+      div.textContent = text;
+      chat.appendChild(div);
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function respond(text) {
+      const command = text.toLowerCase();
+
+      if (command.includes("szia")) {
+        return "Üdvözöllek! A CORE készen áll.";
+      }
+
+      if (command.includes("idő")) {
+        return "A pontos idő: " +
+          new Date().toLocaleTimeString("hu-HU");
+      }
+
+      if (command.includes("dátum") || command.includes("nap")) {
+        return "A mai dátum: " +
+          new Date().toLocaleDateString("hu-HU");
+      }
+
+      if (command.includes("sport") || command.includes("edzés")) {
+        return "A CORE SPORT modul későbbi fejlesztési szakaszban kap valódi funkciókat.";
+      }
+
+      if (command.includes("tanul")) {
+        return "A CORE STUDY modul előkészítés alatt áll.";
+      }
+
+      return "A kérésedet megkaptam. Az AI-kapcsolat még nincs bekötve, ezért jelenleg csak az alap parancsokat tudom kezelni.";
+    }
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        addMessage(respond(text), "bot");
+      }, 350);
+    }
+
+    document.getElementById("send").addEventListener("click", sendMessage);
+
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") sendMessage();
+    });
+
+    document.getElementById("mic").addEventListener("click", () => {
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        addMessage(
+          "A böngésző jelenleg nem támogatja a beépített hangfelismerést. Egy későbbi verzióban külön hangbevitelt építünk be.",
+          "bot"
+        );
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hu-HU";
+      recognition.onresult = event => {
+        input.value = event.results[0][0].transcript;
+        sendMessage();
+      };
+      recognition.onerror = () => {
+        addMessage("A hangfelismerés most nem sikerült.", "bot");
+      };
+      recognition.start();
+    });
+  </script>
+</body>
+</html>
